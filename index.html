@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern QR Code Generator</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <main class="glass-container">
+        <header>
+            <div class="logo-wrapper">
+                <i class="fa-solid fa-qrcode"></i>
+            </div>
+            <h1>QR Generator</h1>
+            <p>Create beautiful, custom QR codes instantly.</p>
+        </header>
+
+        <section class="generator-layout">
+            <div class="controls-panel">
+                <div class="input-group">
+                    <label for="qr-text">Website URL or Text</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-link"></i>
+                        <input type="text" id="qr-text" placeholder="https://example.com" autocomplete="off">
+                    </div>
+                </div>
+
+                <div class="customization-group">
+                    <h3>Customization</h3>
+                    <div class="colors-row">
+                        <div class="color-picker-wrapper">
+                            <label for="color-dark">Foreground</label>
+                            <div class="color-input-container">
+                                <input type="color" id="color-dark" value="#000000">
+                                <span class="color-hex" id="dark-hex">#000000</span>
+                            </div>
+                        </div>
+                        <div class="color-picker-wrapper">
+                            <label for="color-light">Background</label>
+                            <div class="color-input-container">
+                                <input type="color" id="color-light" value="#ffffff">
+                                <span class="color-hex" id="light-hex">#ffffff</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="generate-btn" class="primary-btn">
+                    <span>Generate QR Code</span>
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </button>
+            </div>
+
+            <div class="preview-panel">
+                <div class="qr-wrapper" id="qr-wrapper">
+                    <!-- QR code will be injected here -->
+                    <div class="placeholder-state" id="placeholder">
+                        <i class="fa-solid fa-qrcode"></i>
+                        <p>Your QR code will appear here</p>
+                    </div>
+                    <div id="qrcode"></div>
+                </div>
+                
+                <div class="actions-row">
+                    <button id="download-btn" class="secondary-btn" disabled>
+                        <i class="fa-solid fa-download"></i>
+                        Download PNG
+                    </button>
+                    <button id="share-btn" class="icon-btn" disabled aria-label="Share">
+                        <i class="fa-solid fa-share-nodes"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- qrcode.js Library -->
+    <script src="https://cdn.jsdelivr.net/gh/davidshimjs/qrcodejs/qrcode.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
